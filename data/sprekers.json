@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-22T14:21:28+00:00",
+ "generated_at": "2026-12-08T23:36:36+00:00",
  "term": "2023-2027",
  "source": "https://fryslan.notubiz.nl",
  "meetings": {
@@ -1231,6 +1231,30 @@
    "rollen": {
     "gedeputeerde": 4143,
     "commissaris van de koning": 2945
+   },
+   "transcript": true
+  },
+  "1394583": {
+   "date": "2026-11-25",
+   "indexed": 8272,
+   "momenten": 174,
+   "fracties": {
+    "pvv": 926,
+    "grienlinks": 892,
+    "pvda": 808,
+    "bbb": 538,
+    "d66": 520,
+    "pvdd": 319,
+    "cda": 307,
+    "provinciaal-belang-frysln": 160,
+    "steatelid-jonker": 103,
+    "vvd": 87,
+    "fnp": 50,
+    "steatelid-keuning": 36
+   },
+   "rollen": {
+    "gedeputeerde": 1982,
+    "voorzitter": 1519
    },
    "transcript": true
   }

@@ -332,16 +332,40 @@ def notubiz_events(org_id, gremium_id, term_start, end):
     return meetings
 
 
+# Two portal layouts. Until 2026-11-22 every stemming was <div id="chart_<id>"> with id == the votings
+# API `id`. Since 2026-11-23 it is <section id="voting_<voting_id>" class="voting"> with voting_id ==
+# the API's `type_data.voting_id`. The per-fractie lists inside are the same in both.
+PORTAL_BLOCKS = (
+    (re.compile(r'id="chart_(\d+)"[^>]*></div>(.*?)(?=<div class="votes_chart"|id="chart_\d+"|$)', re.S),
+     lambda n: n),
+    (re.compile(r'<section id="voting_(\d+)"[^>]*>(.*?)(?=<section id="voting_\d+"|$)', re.S),
+     lambda n: f"v{n}"),
+)
+
+
+def portal_key(voting):
+    """The keys under which notubiz_parse_meeting may have filed this API voting, newest layout first."""
+    vid = (voting.get("type_data") or {}).get("voting_id")
+    return ([f"v{vid}"] if vid else []) + [voting.get("id")]
+
+
 def notubiz_parse_meeting(html):
-    """Parse a portal vergadering page into {chart_id: {fractie: {agree, disagree, abstain,
-    members: {name: vote}}}}. Each stemming is a <div id="chart_<id>"> followed by a votes block in
-    which each fractie is <li>NAME<ul> …<li class="in_favor|against">member</li>… </ul></li>.
+    """Parse a portal vergadering page into {key: {fractie: {agree, disagree, abstain,
+    members: {name: vote}}}} — key is the API voting `id` (old layout) or "v<voting_id>" (current
+    layout, see PORTAL_BLOCKS; portal_key() gives the lookup order). Within a stemming each fractie is
+    <li>NAME<ul> …<li class="in_favor|against">member</li>… </ul></li>.
     Counting the member classes gives exact per-fractie tallies; a fractie in the 'verdeeld' side
     yields a real split. Member names stay in memory (role learning) and are never written."""
     out = {}
-    for m in re.finditer(r'id="chart_(\d+)"[^>]*></div>(.*?)'
-                         r'(?=<div class="votes_chart"|id="chart_\d+"|$)', html, re.S):
-        cid, seg, votes = int(m.group(1)), m.group(2), {}
+    for pattern, keyfn in PORTAL_BLOCKS:
+        out.update(_parse_blocks(html, pattern, keyfn))
+    return out
+
+
+def _parse_blocks(html, pattern, keyfn):
+    out = {}
+    for m in pattern.finditer(html):
+        cid, seg, votes = keyfn(int(m.group(1))), m.group(2), {}
         for fm in re.finditer(r'<li>\s*([^<]+?)\s*<ul>(.*?)</ul>\s*</li>', seg, re.S):
             name = re.sub(r"\s+", " ", fm.group(1)).strip()
             inner = fm.group(2)
@@ -662,6 +686,11 @@ def collect(p):
     all_recs = [r for recs in by_date.values() for r in recs]
 
     items, appear, seats, name_by_slug, seen = [], {}, {}, {}, set()
+    # What the last good run knew: role_id -> fractie (fallback when the portal gives no breakdown)
+    # and the fractie names (so a PDF read early in the loop already knows every fractie).
+    known_roles, known_names = previous_roles_and_parties()
+    name_by_slug.update(known_names)
+    via_roles, via_roles_unknown = 0, 0
     role_votes = {}      # role_id -> {voting id: vote}
     member_votes = {}    # (fractie slug, member name) -> {voting id: vote}
     mismatch = doc_hits = doc_miss = 0
@@ -687,15 +716,22 @@ def collect(p):
             cid = v.get("id")
             if cid in seen:
                 continue
-            fr_votes = breakdown.get(cid)
-            if not fr_votes:
-                continue   # no per-fractie breakdown on the portal (acclamatie / no roll-call)
-            seen.add(cid)
             td = v.get("type_data") or {}
             api_votes = td.get("votes") or []
+            fr_votes = next((breakdown[k] for k in portal_key(v) if breakdown.get(k)), None)
+            unknown_votes, via_roles_now = 0, not fr_votes
+            if not fr_votes:
+                # No breakdown on the portal: count the API's per-member votes per fractie with the
+                # role mapping of the last good run — the same thing the site's live top-up does.
+                fr_votes, unknown_votes = votes_via_roles(api_votes, known_roles, name_by_slug)
+                if not fr_votes:
+                    continue   # acclamatie / no roll-call / withdrawn
+                via_roles += 1
+                via_roles_unknown += unknown_votes
+            seen.add(cid)
             api_for = sum(1 for x in api_votes if x.get("vote") == "in_favor")
             api_ag = sum(1 for x in api_votes if x.get("vote") == "against")
-            if (sum(fv["agree"] for fv in fr_votes.values()),
+            if not via_roles_now and (sum(fv["agree"] for fv in fr_votes.values()),
                     sum(fv["disagree"] for fv in fr_votes.values())) != (api_for, api_ag):
                 mismatch += 1
             votes = {}
@@ -728,6 +764,8 @@ def collect(p):
                 "source": f"{portal}/vergadering/{mid}",
                 "votes": votes,
             }
+            if unknown_votes:
+                item["unknownVotes"] = unknown_votes
             if agenda_id in agenda_by_id:
                 item["agenda"] = {"id": agenda_id, **agenda_by_id[agenda_id]}
             if itype in ("motie", "frjemd", "amendement"):
@@ -782,6 +820,9 @@ def collect(p):
                 seats[s] = max(seats.get(s, 0), cell["agree"] + cell["disagree"])
     if mismatch:
         print(f"  WARN: {mismatch} stemming(en) waar portal- en API-totalen verschillen")
+    if via_roles:
+        print(f"  WARN: {via_roles} stemming(en) zonder uitsplitsing op het portaal, geteld via roles.json"
+              f" ({via_roles_unknown} stem(men) van niet-gekoppelde rollen niet meegeteld)")
     if pdf_meetings:
         print(f"  {pdf_meetings} vergadering(en) via de 'Útslach stimming'-PDF (geen digitale stemmingen in Notubiz)")
     if pdf_skipped:
@@ -812,9 +853,54 @@ def collect(p):
               f"{with_t} met een transcript")
         for line in transcript_log:
             print(f"    {line}")
-    roles = learn_roles(role_votes, member_votes)
+    roles = merge_roles(learn_roles(role_votes, member_votes), known_roles)
     return ({"parties": [{"slug": s, "name": name_by_slug[s]} for s in order], "moties": items},
             roles, speakers_by_meeting)
+
+
+def previous_roles_and_parties():
+    """({role_id: slug}, {slug: fractie name}) from the last good run's roles.json / fryslan.json."""
+    roles, names = {}, {}
+    try:
+        roles = json.loads(ROLES_FILE.read_text(encoding="utf-8")).get("roles") or {}
+    except (OSError, ValueError):
+        pass
+    try:
+        names = {p["slug"]: p["name"] for p in json.loads(DATA_FILE.read_text(encoding="utf-8"))
+                 .get("parties", []) if p.get("slug") and p.get("name")}
+    except (OSError, ValueError):
+        pass
+    return roles, names
+
+
+def votes_via_roles(api_votes, roles, name_by_slug):
+    """API per-member votes -> ({fractie name: {agree, disagree, abstain, members: {}}}, unknown).
+    Same shape as a portal breakdown, without member names (so it teaches learn_roles nothing).
+    Votes of roles not in `roles` are counted in `unknown`, never guessed."""
+    out, unknown = {}, 0
+    for x in api_votes:
+        vote = x.get("vote")
+        if vote not in ("in_favor", "against"):
+            continue
+        slug = roles.get(str(x.get("role_id")))
+        if not slug:
+            unknown += 1
+            continue
+        name = name_by_slug.get(slug, slug)
+        cell = out.setdefault(name, {"agree": 0, "disagree": 0, "abstain": 0, "members": {}})
+        cell["agree" if vote == "in_favor" else "disagree"] += 1
+    return out, unknown
+
+
+def merge_roles(learned, previous):
+    """Keep what earlier runs learned for roles this run could not (re)learn — a run that sees no
+    portal breakdown learns nothing and must not wipe roles.json."""
+    roles = {**(previous or {}), **learned["roles"]}
+    sizes = {}
+    for s in roles.values():
+        sizes[s] = sizes.get(s, 0) + 1
+    unmapped = [u for u in learned["unmapped"] if str(u["role_id"]) not in roles]
+    return {"roles": roles, "unmapped": unmapped, "seats": sizes}
 
 
 ROLE_MIN_SHARED = 20   # a role needs this many votings in common with a member before we trust it
@@ -881,6 +967,15 @@ def lost_data(prev_n, n):
     return n < prev_n - max(5, int(prev_n * 0.02))
 
 
+BIG_DROP = 0.2   # losing more than this share of the stemmingen in one run is never 'known'
+
+
+def big_drop(prev_n, n):
+    """True when a run that did collect something lost more than BIG_DROP of the stemmingen — the
+    signature of a changed page layout (2026-11-23: 1048 -> 145), not of a blocked source."""
+    return 0 < n < prev_n * (1 - BIG_DROP)
+
+
 def pdf_mostly_rejected(rejected, used):
     """True when the reader turned down more stemming pages of a PDF than it could use."""
     return rejected > used
@@ -911,7 +1006,10 @@ def main():
     if prev_n and (n == 0 or lost_data(prev_n, n)):
         why = "no data at all" if n == 0 else f"{n} stemmingen, was {prev_n}"
         age = data_age_days(prev_gen)
-        acknowledged = bool(p.get("known_issue")) and (age is None or age <= STALE_AFTER_DAYS)
+        # The known issue is an unreachable source (or a small dip). A source that answers but
+        # suddenly yields far fewer stemmingen means our parsing broke: that must turn red at once.
+        acknowledged = (bool(p.get("known_issue")) and (age is None or age <= STALE_AFTER_DAYS)
+                        and not big_drop(prev_n, n))
         if acknowledged:
             print(f"  KNOWN ISSUE ({age}d stale): {why}{note}")
             print(f"  keeping the existing {DATA_FILE.name} from the last good run (not overwritten)")
