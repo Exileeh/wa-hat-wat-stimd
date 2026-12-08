@@ -169,5 +169,78 @@ class Relay(unittest.TestCase):
             collect.http(self.URL)
 
 
+# Markup as the portal serves it since 2026-11-23 (trimmed, whitespace as on the page).
+NEW_PORTAL = """
+\t\t<ul class="speakers_indexations">
+\t\t\t\t<li>
+\t\t\t<section id="voting_414070" class="voting" aria-labelledby="voting_title_414070">
+\t\t\t\t<p class="voting_title" id="voting_title_414070"><span class="icon-edit">Stemming</span> Untwerp</p>
+\t\t\t\t\t\t\t\t\t\t\t\t\t<div class="votes_chart">
+\t\t\t\t\t\t<p class="votes_chart_title">Resultaat: aangenomen</p>
+\t\t\t\t\t</div>
+\t\t\t\t\t\t\t\t<div class="votes_parties">
+\t\t\t\t\t\t\t\t\t\t\t\t<div class="votes_list in_favor">
+\t\t\t\t\t\t\t\t<p class="votes_list_title">voor</p>
+\t\t\t\t\t\t\t<ul>
+\t\t\t\t<li>BBB\t\t\t\t\t\t\t\t\t\t\t<ul>
+\t\t\t\t\t\t\t\t\t\t\t\t<li><p class="votes_members_title">Leden:</p></li>
+\t\t\t\t<li class="in_favor">A. Een</li>
+\t\t\t\t<li class="in_favor">B. Twee</li>
+\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t\t\t\t</li>
+\t\t\t\t<li>CDA\t\t\t\t\t\t\t\t\t\t\t<ul>
+\t\t\t\t\t\t\t\t\t\t\t\t<li><p class="votes_members_title">Leden:</p></li>
+\t\t\t\t<li class="against">C. Drie</li>
+\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t\t\t\t</li>
+\t\t\t\t</ul></div></div></section>
+\t\t\t<section id="voting_414071" class="voting">
+\t\t\t\t<p class="voting_title">Ynlutsen</p></section>
+"""
+
+
+class PortalLayout(unittest.TestCase):
+    def test_current_layout_is_keyed_by_voting_id(self):
+        out = collect.notubiz_parse_meeting(NEW_PORTAL)
+        self.assertEqual(set(out), {"v414070"})
+        self.assertEqual(out["v414070"]["BBB"]["agree"], 2)
+        self.assertEqual(out["v414070"]["CDA"]["disagree"], 1)
+        self.assertEqual(out["v414070"]["CDA"]["members"], {"C. Drie": "against"})
+
+    def test_old_layout_still_parses(self):
+        html = ('<div id="chart_10358705" class="x"></div><ul><li>BBB<ul>'
+                '<li class="in_favor">A. Een</li></ul></li></ul>')
+        self.assertEqual(collect.notubiz_parse_meeting(html)[10358705]["BBB"]["agree"], 1)
+
+    def test_portal_key_tries_voting_id_first(self):
+        v = {"id": 10358705, "type_data": {"voting_id": 414036}}
+        self.assertEqual(collect.portal_key(v), ["v414036", 10358705])
+        self.assertEqual(collect.portal_key({"id": 7}), [7])
+
+
+class RolesFallback(unittest.TestCase):
+    def test_votes_via_roles(self):
+        api_votes = [{"role_id": 1, "vote": "in_favor"}, {"role_id": 2, "vote": "against"},
+                     {"role_id": 3, "vote": "in_favor"}, {"role_id": 1, "vote": "absent"}]
+        out, unknown = collect.votes_via_roles(api_votes, {"1": "bbb", "2": "cda"}, {"bbb": "BBB"})
+        self.assertEqual(out["BBB"]["agree"], 1)
+        self.assertEqual(out["cda"]["disagree"], 1)   # no known name: the slug stands in
+        self.assertEqual(unknown, 1)
+
+    def test_merge_roles_keeps_earlier_mapping(self):
+        learned = {"roles": {"2": "cda"}, "unmapped": [{"role_id": 1}, {"role_id": 9}], "seats": {}}
+        merged = collect.merge_roles(learned, {"1": "bbb", "2": "pvda"})
+        self.assertEqual(merged["roles"], {"1": "bbb", "2": "cda"})
+        self.assertEqual([u["role_id"] for u in merged["unmapped"]], [9])
+        self.assertEqual(merged["seats"], {"bbb": 1, "cda": 1})
+
+
+class Guard(unittest.TestCase):
+    def test_big_drop(self):
+        self.assertTrue(collect.big_drop(1048, 145))
+        self.assertFalse(collect.big_drop(1048, 1040))
+        self.assertFalse(collect.big_drop(1048, 0))   # unreachable source: the known issue
+
+
 if __name__ == "__main__":
     unittest.main()
