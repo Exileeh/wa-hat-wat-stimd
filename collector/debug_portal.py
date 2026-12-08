@@ -24,8 +24,8 @@ for mid in mids:
     (out / f"{mid}.html").write_text(html, encoding="utf-8")
     print(f"{mid}: {len(html)} tekens, chart_={html.count('chart_')}, in_favor={html.count('in_favor')}, "
           f"geparst={len(collect.notubiz_parse_meeting(html))} stemmingen")
-    i = html.find('id="chart_')
+    i = html.find('chart_')
     if i >= 0:
         print(f"--- fragment {mid} ---")
-        print(html[max(0, i - 300):i + 2500].replace("\n", "⏎\n"))
+        print(html[max(0, i - 400):i + 2200].replace("\n", "⏎\n"))
         print("--- einde fragment ---")
