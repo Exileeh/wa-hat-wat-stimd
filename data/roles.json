@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-22T14:21:28+00:00",
+ "generated_at": "2026-12-08T23:36:36+00:00",
  "term": "2023-2027",
  "organisationId": 822,
  "roles": {
@@ -55,7 +55,11 @@
   "238157": "pvdd",
   "246515": "ja21",
   "256950": "cda",
-  "276759": "pvdd"
+  "276759": "pvdd",
+  "182504": "grienlinks",
+  "182513": "pvv",
+  "238949": "bbb",
+  "277953": "steatelid-keuning"
  },
  "unmapped": [
   {
@@ -122,22 +126,40 @@
     "grienlinks",
     "pvda"
    ]
+  },
+  {
+   "role_id": 182505,
+   "reason": "geen eenduidige fractie",
+   "candidates": [
+    "grienlinks",
+    "pvda"
+   ]
+  },
+  {
+   "role_id": 182507,
+   "reason": "geen eenduidige fractie",
+   "candidates": [
+    "grienlinks",
+    "pvda"
+   ]
   }
  ],
  "seats": {
   "pvda": 6,
   "fnp": 5,
   "christenunie": 4,
-  "pvv": 3,
+  "pvv": 4,
   "pvdd": 3,
   "van-dijk-fvd": 1,
   "d66": 1,
   "sp": 1,
   "cda": 6,
   "vvd": 3,
-  "bbb": 16,
+  "bbb": 17,
   "provinciaal-belang-frysln": 1,
   "ja21": 2,
-  "steatelid-jonker": 1
+  "steatelid-jonker": 1,
+  "grienlinks": 1,
+  "steatelid-keuning": 1
  }
 }
