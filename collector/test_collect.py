@@ -242,5 +242,17 @@ class Guard(unittest.TestCase):
         self.assertFalse(collect.big_drop(1048, 0))   # unreachable source: the known issue
 
 
+class AgendaNumber(unittest.TestCase):
+    def test_prefix_with_or_without_dot(self):
+        self.assertEqual([collect.agenda_nr(x) for x in ("6", "06", "6.", " 10. ", "6a", "", None)],
+                         [6, 6, 6, 10, None, None, None])
+
+    def test_agenda_for_number_with_dot(self):   # numbering of 25 Nov 2026
+        by_id = {10587990: {"nr": "6.", "title": "Grûn foar werkenber Fryslân"},
+                 10683012: {"nr": "11.", "title": "Stimming"}}
+        self.assertEqual(collect.agenda_for_number(6, by_id)["id"], 10587990)
+        self.assertIsNone(collect.agenda_for_number(1, by_id))
+
+
 if __name__ == "__main__":
     unittest.main()
