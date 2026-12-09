@@ -506,9 +506,10 @@ def notubiz_meeting_detail(mid):
                     title = re.sub(r"\s+", " ", str(a["value"])).strip()
                     break
             if prefix and title and it.get("id"):
-                by_id[it["id"]] = {"nr": prefix, "title": title}
-                if prefix.isdigit():
-                    titles.setdefault(int(prefix), title)
+                n = agenda_nr(prefix)
+                by_id[it["id"]] = {"nr": str(n) if n is not None else prefix, "title": title}
+                if n is not None:
+                    titles.setdefault(n, title)
             for d in it.get("documents") or []:
                 if found["doc"] is None and d.get("id") and is_uitslag_doc(d.get("title") or ""):
                     found["doc"] = {"id": d["id"], "title": d.get("title") or ""}
@@ -518,13 +519,20 @@ def notubiz_meeting_detail(mid):
     return found["doc"], titles, by_id
 
 
+def agenda_nr(prefix):
+    """The number of an agenda point's title_prefix as an int: "6", "06" and "6." (Notubiz writes
+    both, e.g. 27 May 2026 without and 25 Nov 2026 with the dot) -> 6. None for "6a", "" etc."""
+    m = re.fullmatch(r"\s*(\d+)\.?\s*", str(prefix or ""))
+    return int(m.group(1)) if m else None
+
+
 def agenda_for_number(nr, by_id):
     """{id, nr, title} of the agenda point whose number is `nr` (int, as read from a PDF page
     title), or None."""
     if nr is None:
         return None
     for aid, a in by_id.items():
-        if a["nr"].isdigit() and int(a["nr"]) == nr:
+        if agenda_nr(a["nr"]) == nr:
             return {"id": aid, **a}
     return None
 
