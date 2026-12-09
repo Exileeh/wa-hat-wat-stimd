@@ -3,7 +3,7 @@
     "province": "Fryslân",
     "body": "Provinciale Staten",
     "term": "2023-2027",
-    "generated_at": "2026-12-08T23:50:00+00:00",
+    "generated_at": "2026-12-09T10:29:19+00:00",
     "source": "https://fryslan.notubiz.nl",
     "sourceName": "",
     "license": "Open data - Provincie Fryslân (Notubiz vergaderportaal)",
@@ -99,180 +99,6 @@
   ],
   "moties": [
     {
-      "id": 17824230008,
-      "date": "2026-11-25",
-      "meetingId": 1394583,
-      "title": "o9 Tastimmingsproseduere oprjochting Mienskiplike regeling UNO",
-      "type": "besluit",
-      "result": "accepted",
-      "resultLabel": "Aangenomen",
-      "source": "https://fryslan.notubiz.nl/vergadering/1394583",
-      "uitslag": "https://fryslan.notubiz.nl/document/17824230/1/%C3%9Atslach+stimming+25+novimber+2026",
-      "votes": {
-        "pvdd": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "provinciaal-belang-frysln": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "sp": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "pvv": {
-          "agree": 0,
-          "disagree": 2,
-          "abstain": 0
-        },
-        "grienlinks": {
-          "agree": 3,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "pvda": {
-          "agree": 5,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "christenunie": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "d66": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "vvd": {
-          "agree": 2,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "steatelid-jonker": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "steatelid-keuning": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "fnp": {
-          "agree": 3,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "cda": {
-          "agree": 4,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "bbb": {
-          "agree": 13,
-          "disagree": 0,
-          "abstain": 0
-        }
-      },
-      "totals": {
-        "agree": 37,
-        "disagree": 2
-      }
-    },
-    {
-      "id": 17824230005,
-      "date": "2026-11-25",
-      "meetingId": 1394583,
-      "title": "o6 Grun foar werkenber Fryslan - Finale beslut",
-      "type": "besluit",
-      "result": "accepted",
-      "resultLabel": "Aangenomen",
-      "source": "https://fryslan.notubiz.nl/vergadering/1394583",
-      "uitslag": "https://fryslan.notubiz.nl/document/17824230/1/%C3%9Atslach+stimming+25+novimber+2026",
-      "votes": {
-        "pvdd": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "provinciaal-belang-frysln": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "sp": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "pvv": {
-          "agree": 0,
-          "disagree": 2,
-          "abstain": 0
-        },
-        "grienlinks": {
-          "agree": 3,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "pvda": {
-          "agree": 5,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "christenunie": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "d66": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "vvd": {
-          "agree": 2,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "steatelid-jonker": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "steatelid-keuning": {
-          "agree": 1,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "fnp": {
-          "agree": 3,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "cda": {
-          "agree": 4,
-          "disagree": 0,
-          "abstain": 0
-        },
-        "bbb": {
-          "agree": 13,
-          "disagree": 0,
-          "abstain": 0
-        }
-      },
-      "totals": {
-        "agree": 37,
-        "disagree": 2
-      }
-    },
-    {
       "id": 17824230009,
       "date": "2026-11-25",
       "meetingId": 1394583,
@@ -354,6 +180,11 @@
           "abstain": 0
         }
       },
+      "agenda": {
+        "id": 10807046,
+        "nr": "10",
+        "title": "Moasje frjemd GrienLinks en PvdA oer 'De vervuiler betaalt ook bij lozingen op Rijkswateren'"
+      },
       "document": "https://fryslan.notubiz.nl/document/17823822/1/10+Moasje+Frjemd+-+De+vervuiler+betaalt+ook+bij+lozingen+op+Rijkswateren+-",
       "documentTitle": "10 Moasje Frjemd - De vervuiler betaalt ook bij lozingen op Rijkswateren -",
       "indieners": [
@@ -365,6 +196,98 @@
       "totals": {
         "agree": 38,
         "disagree": 0
+      }
+    },
+    {
+      "id": 17824230008,
+      "date": "2026-11-25",
+      "meetingId": 1394583,
+      "title": "09 Tastimmingsproseduere oprjochting Mienskiplike regeling UNO",
+      "type": "besluit",
+      "result": "accepted",
+      "resultLabel": "Aangenomen",
+      "source": "https://fryslan.notubiz.nl/vergadering/1394583",
+      "uitslag": "https://fryslan.notubiz.nl/document/17824230/1/%C3%9Atslach+stimming+25+novimber+2026",
+      "votes": {
+        "pvdd": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "provinciaal-belang-frysln": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "sp": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "pvv": {
+          "agree": 0,
+          "disagree": 2,
+          "abstain": 0
+        },
+        "grienlinks": {
+          "agree": 3,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "pvda": {
+          "agree": 5,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "christenunie": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "d66": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "vvd": {
+          "agree": 2,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "steatelid-jonker": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "steatelid-keuning": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "fnp": {
+          "agree": 3,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "cda": {
+          "agree": 4,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "bbb": {
+          "agree": 13,
+          "disagree": 0,
+          "abstain": 0
+        }
+      },
+      "agenda": {
+        "id": 10791106,
+        "nr": "9",
+        "title": "Tastimmingsproseduere oprjochting Mienskiplike regeling UNO"
+      },
+      "totals": {
+        "agree": 37,
+        "disagree": 2
       }
     },
     {
@@ -448,6 +371,11 @@
           "disagree": 0,
           "abstain": 0
         }
+      },
+      "agenda": {
+        "id": 10682866,
+        "nr": "8",
+        "title": "Wiziging mienskiplike regeling Tresoar stap 2"
       },
       "totals": {
         "agree": 37,
@@ -536,6 +464,11 @@
           "abstain": 0
         }
       },
+      "agenda": {
+        "id": 10587991,
+        "nr": "7",
+        "title": "Noarmeramt 2026"
+      },
       "totals": {
         "agree": 39,
         "disagree": 0
@@ -622,6 +555,11 @@
           "disagree": 13,
           "abstain": 0
         }
+      },
+      "agenda": {
+        "id": 10587990,
+        "nr": "6",
+        "title": "Grûn foar werkenber Fryslân"
       },
       "document": "https://fryslan.notubiz.nl/document/17822706/1/06+Moasje+03+-+Grip+op+grond+aanvullende+monitoring+landingslocaties+-+D66",
       "documentTitle": "06 Moasje 03 - Grip op grond aanvullende monitoring landingslocaties - D66",
@@ -714,6 +652,11 @@
           "disagree": 13,
           "abstain": 0
         }
+      },
+      "agenda": {
+        "id": 10587990,
+        "nr": "6",
+        "title": "Grûn foar werkenber Fryslân"
       },
       "document": "https://fryslan.notubiz.nl/document/17822632/1/06+Moasje+02+-+Prioriteit+en+slagkracht+in+het+Friese+aankoopbeleid+-+PvdA%2C+GrienLinks",
       "documentTitle": "06 Moasje 02 - Prioriteit en slagkracht in het Friese aankoopbeleid - PvdA, GrienLinks",
@@ -808,11 +751,108 @@
           "abstain": 0
         }
       },
+      "agenda": {
+        "id": 10587990,
+        "nr": "6",
+        "title": "Grûn foar werkenber Fryslân"
+      },
       "document": "https://fryslan.notubiz.nl/document/17822590/1/06+Moasje+01+-+Gr%C3%BBn+foar+werkenber+Frysl%C3%A2n+-+BBB",
       "documentTitle": "06 Moasje 01 - Grûn foar werkenber Fryslân - BBB",
       "indieners": [
         "bbb"
       ],
+      "totals": {
+        "agree": 37,
+        "disagree": 2
+      }
+    },
+    {
+      "id": 17824230005,
+      "date": "2026-11-25",
+      "meetingId": 1394583,
+      "title": "06 Grûn foar werkenber Fryslân - Finale beslút",
+      "type": "besluit",
+      "result": "accepted",
+      "resultLabel": "Aangenomen",
+      "source": "https://fryslan.notubiz.nl/vergadering/1394583",
+      "uitslag": "https://fryslan.notubiz.nl/document/17824230/1/%C3%9Atslach+stimming+25+novimber+2026",
+      "votes": {
+        "pvdd": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "provinciaal-belang-frysln": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "sp": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "pvv": {
+          "agree": 0,
+          "disagree": 2,
+          "abstain": 0
+        },
+        "grienlinks": {
+          "agree": 3,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "pvda": {
+          "agree": 5,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "christenunie": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "d66": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "vvd": {
+          "agree": 2,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "steatelid-jonker": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "steatelid-keuning": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "fnp": {
+          "agree": 3,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "cda": {
+          "agree": 4,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "bbb": {
+          "agree": 13,
+          "disagree": 0,
+          "abstain": 0
+        }
+      },
+      "agenda": {
+        "id": 10587990,
+        "nr": "6",
+        "title": "Grûn foar werkenber Fryslân"
+      },
       "totals": {
         "agree": 37,
         "disagree": 2
@@ -101443,7 +101483,7 @@
       },
       "agenda": {
         "id": 7629908,
-        "nr": "18.",
+        "nr": "18",
         "title": "Ynstellen Steatekomitee Frysk 2023-2027"
       },
       "totals": {
@@ -101534,7 +101574,7 @@
       },
       "agenda": {
         "id": 7552192,
-        "nr": "12.",
+        "nr": "12",
         "title": "Wizigingsferoardering Omjouwingsferoardering Fryslân 2022, Wetterferoardering provinsje Fryslân en Feroardering Romte Fryslân 2014"
       },
       "totals": {
@@ -101625,7 +101665,7 @@
       },
       "agenda": {
         "id": 7552191,
-        "nr": "11.",
+        "nr": "11",
         "title": "Weromsjoch ûndersyk Noardlike Rekkenkeamer nei Provinsjale grip op Fryske bedriuwen mei grutte risiko's foar harren omjouwing"
       },
       "totals": {
@@ -101716,7 +101756,7 @@
       },
       "agenda": {
         "id": 7552194,
-        "nr": "13.",
+        "nr": "13",
         "title": "Sjenswize begrutting 2024 en wizige begrutting 2023 SNN"
       },
       "totals": {
@@ -101807,7 +101847,7 @@
       },
       "agenda": {
         "id": 7620529,
-        "nr": "24.",
+        "nr": "24",
         "title": "Moasje frjemd (JA21, BBB, VVD, FNP , CDA en PvdA) oer 'Actualisering koopstromen onderzoek Fryslân'"
       },
       "document": "https://fryslan.notubiz.nl/document/12812728/1/24+-+Moasje+Frjemd+-+actualisering+koopstromen+onderzoek+Fryslan",
@@ -101909,7 +101949,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "totals": {
@@ -102000,7 +102040,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12810911/1/10+-+Moasje+08+-+Biologische+boeren+en+uitwerking+FPLG+-+GrienLinks+PvdD+SP",
@@ -102098,7 +102138,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12810302/1/10+-+Moasje+07+-+Natuerdoelanalyzes+%28NDA%29+earst+kompleet+dan+oanleverje+-+BBB+FVD",
@@ -102195,7 +102235,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12810283/1/10+-+Moasje+06+-+Moasje+fan+irritaasje+-+De+Haach+jou+%C3%BAs+jild+en+romte+-+FNP",
@@ -102291,7 +102331,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12810266/1/10+-+Moasje+05+-+Ynnovaasje+stimulearje+en+effektiviteit+boargje+-+FNP+GrienLinks",
@@ -102388,7 +102428,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12810223/1/10+-+Risicoparagraaf+-+CDA+CU+Ja21",
@@ -102486,7 +102526,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12810211/1/10+-+Moasje+02+-+Verhogen+grond+mobiliteit+-+CDA",
@@ -102582,7 +102622,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12813039/1/10+-+Moasje+21+-+geen+grondbank+met+als+oogmerk+collectivisering+van+de+grond+FVD+PVV+JA21",
@@ -102679,7 +102719,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12812490/1/10+-+Moasje+20+-+geen+provinciaal+voorkeursrecht+-+JA21",
@@ -102775,7 +102815,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12812550/1/10+-+Moasje+01+OANPAST+Integrale+planfinanciering+-+PvdA",
@@ -102871,7 +102911,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12811467/1/10+-+Moasje+19+-+Budgetten+ontschotten+-+JA21+CDA+BBB+VVD",
@@ -102970,7 +103010,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12811410/1/10+-+Moasje+17+-+Innovatiebudgetten+voor+landbouwtransitie+-+PvdD+SP",
@@ -103067,7 +103107,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12811112/1/10+-+Moasje+15+-+Verder+uitwerken+financi%C3%ABle+onderbouwing+-+D66",
@@ -103165,7 +103205,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12811105/1/10+-+Moasje+14+-+Stop+baggerspecie+met+PFAS+in+zandwinputten+storten+-+SP",
@@ -103265,7 +103305,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12810986/1/10+-+Moasje+13+-+geen+onteigening+binnen+fplg+-+FVD+PVV",
@@ -103362,7 +103402,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12810968/1/10+-+Moasje+12+-+Bepalen+optimale+stand+natuur+-+FVD+PVV",
@@ -103459,7 +103499,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12811658/1/10+-+Moasje+11+-+Inzage+in+natuurdoelanalyses+-+CU+CDA+FVD+BBB+JA21",
@@ -103559,7 +103599,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "document": "https://fryslan.notubiz.nl/document/12810938/1/10+-+Moasje+10+-+Ruimtelijke+inpassing+en+uitwerking+FPLG+-+GrienLinks+PvdD+SP+D66",
@@ -103658,7 +103698,7 @@
       },
       "agenda": {
         "id": 7552189,
-        "nr": "10.",
+        "nr": "10",
         "title": "Konsept gebietsprogramma FPLG"
       },
       "totals": {
@@ -103749,7 +103789,7 @@
       },
       "agenda": {
         "id": 7627812,
-        "nr": "17.",
+        "nr": "17",
         "title": "Fêststellen feroardering ta wiziging fan de Financiële Verordening Provincie Fryslân 2022"
       },
       "totals": {
@@ -103840,7 +103880,7 @@
       },
       "agenda": {
         "id": 7616951,
-        "nr": "16.",
+        "nr": "16",
         "title": "Finânsjes Frysk Programma Lanlik Gebiet FPLG"
       },
       "totals": {
@@ -103931,7 +103971,7 @@
       },
       "agenda": {
         "id": 7614103,
-        "nr": "15.",
+        "nr": "15",
         "title": "Ferlingje Oerienkomst Provinsje Fryslân - BDO Audit & Assurance B.V"
       },
       "totals": {
@@ -104022,7 +104062,7 @@
       },
       "agenda": {
         "id": 7552196,
-        "nr": "14.",
+        "nr": "14",
         "title": "Begruttingswiziging 2023 en Untwerpbegrutting 2024 FUMO"
       },
       "totals": {
@@ -104113,7 +104153,7 @@
       },
       "agenda": {
         "id": 7566192,
-        "nr": "9.",
+        "nr": "9",
         "title": "Ofhannele moasjes en tasizzingen"
       },
       "document": "https://fryslan.notubiz.nl/document/12812688/1/09+-+Amendemint+02+-+niet+afvoeren+motie+2964+voorkomen+dierlijke+slachtoffers+bij+windturbines",
@@ -104211,7 +104251,7 @@
       },
       "agenda": {
         "id": 7566192,
-        "nr": "9.",
+        "nr": "9",
         "title": "Ofhannele moasjes en tasizzingen"
       },
       "document": "https://fryslan.notubiz.nl/document/12812675/1/09+-+Amendemint+01+-+niet+afvoeren+nrs+2539+2883+2377+2648+2646+2792",
@@ -104307,7 +104347,7 @@
       },
       "agenda": {
         "id": 7552192,
-        "nr": "12.",
+        "nr": "12",
         "title": "Wizigingsferoardering Omjouwingsferoardering Fryslân 2022, Wetterferoardering provinsje Fryslân en Feroardering Romte Fryslân 2014"
       },
       "document": "https://fryslan.notubiz.nl/document/12812610/1/12+-+Amendemint+01+-+feroardering+Romte+fryslan+2014+ongewijzigd+laten+-+PvdA+GrienLinks+SP+BBB+PvdD",
